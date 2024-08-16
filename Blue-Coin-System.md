@@ -87,6 +87,42 @@ This list tracks Blue Coins by ID specifically defined in the ID Range Table.<br
 The Blue Coin List is ordered numerically, going from lowest ID to highest ID.
 
 # BCSV Tables
+## Blue Coin Board Data Table
+The Blue Coin Board Data Table defines where the Blue Coin Board buttons send the player to, as well as how much each individual button costs.
 
-## Saving Information
-Collected Blue Coins are saved to `BlueCoinData.bin` found in the save file directory. This tracks the Blue Coin progress of all three save files.
+**Field Information**
+|Name|Type|Hash|
+|-|-|-|
+|StageName|STRING|`E4EC2289`|
+|ScenarioNo|LONG|`ED08B591`|
+|BlueCoinPrice|LONG|`758469DE`|
+
+**Example Entry**
+|StageName|ScenarioNo|BlueCoinPrice|
+|-|-|-|
+|IslandFleetGalaxy|1|30|
+
+Note: This BCSV table requires 8 entries. Only one entry is displayed here for demonstration.<br/>
+In this example, Button #1 would send the player to Sky Station Galaxy, Star 1, for 30 Blue Coins.<br/>
+To customize the other buttons, simply modify the other seven entries.
+## Blue Coin ID Range Table
+The Blue Coin ID Range Table allows the Pause Menu to accurately display the correct Blue Coins in the current stage on its counters.<br/>
+
+**Field Information**
+|Name|Type|Hash|
+|-|-|-|
+|StageName|STRING|`E4EC2289`|
+|BlueCoinRangeMin|LONG|`F1561320`|
+|BlueCoinRangeMax|LONG|`F1561232`|
+
+**Example Entry**
+|StageName|BlueCoinRangeMin|BlueCoinRangeMax|
+|-|-|-|
+|IslandFleetGalaxy|0|29|
+
+This would assign Blue Coins 0 through 29 to Sky Station Galaxy.
+Different stages can share the same Blue Coin range!
+Note: Amounts less than or equal to 30 are supported. The Blue Coins will still function at values over 30, but the ID List will not track Blue Coins past ID 30.
+
+# Saving Information
+Collected Blue Coins are saved to `BlueCoinData.bin` found in the save file directory. This tracks the Blue Coin progress of all three save files. `BlueCoinData.bin` is saved to every time the game is saved.
