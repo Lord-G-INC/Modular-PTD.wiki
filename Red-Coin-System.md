@@ -13,7 +13,7 @@ Red Coins activate an event when all of them are collected, typically 8.
 # Setup and Usage
 Red Coins must be linked to a Red Coin Controller through Group ID. Once all the linked Red Coins are collected, the `SW_A` event linked to the Red Coin Controller is activated.<br/>
 
-![redcoinall](https://github.com/user-attachments/assets/8f361933-7c12-46b8-adfd-d0e943b516e6)<br/>
+![RedCoinComplete](https://github.com/user-attachments/assets/abf71af4-c6c8-41bd-bb18-924f2e2feef8)<br/>
 In this instance, a [Power Star Spawner](https://github.com/Lord-G-INC/SMG2-Project-Template/wiki/Power-Star-Spawner) is linked to the Red Coin Controller.
 
 # Red Coin: Parameters and Usage
@@ -31,11 +31,12 @@ In this instance, a [Power Star Spawner](https://github.com/Lord-G-INC/SMG2-Proj
 |`SW_B`|Switch (Read)|NA|NA|Appear Pop|
 |`GroupId`|long|Red Coin Group|NA|Links Red Coins to the Red Coin Controller|<br/><br/>
 
-![redcoinappear](https://github.com/user-attachments/assets/91580d12-d8b9-4d8a-a131-c5438b7673ef)<br/>
-This Red Coin is spawned using `SW_B` and is using the default `Obj_arg0` launch velocity value of 25.<br/>
-Red Coins will never time out.<br/><br/>
+![RedCoinAppears](https://github.com/user-attachments/assets/8627a400-849d-4621-ba0d-5fd9362cc72e)<br/>
+These Red Coins are spawned using `SW_B`. In this example, this functionality is used to allow Red Coins to pop out of Crystal Cages.<br/>
+Using the `DummyDisplayModelTable` module, a custom Display Model entry can be added for the Red Coins.<br/>
+This will allow any object that supports `DummyDisplayModel` functionality to contain a Red Coin.<br/><br/>
 
-![redcoinlayoutpos](https://github.com/user-attachments/assets/540c7cb3-82b9-44de-b628-f4d55bac2514)<br/>
+![RedCoinLayoutBehaviors](https://github.com/user-attachments/assets/81eb7970-0e1a-4aff-a068-58de5f9b1fd0)<br/>
 `Obj_arg1` determines the number layout behavior. The left Red Coin is set to default (-1), which means the number will appear and follow the Red Coin's position. The right Red Coin has `Obj_arg1` set to 0, which causes the number to follow the player instead.
 
 # Red Coin Controller: Parameters and Usage
@@ -46,14 +47,15 @@ Red Coins will never time out.<br/><br/>
 |`Obj_arg2`|long|Picture Font Icon ID|55 (Power Star)|Defined below|
 |`Obj_arg3`|long|Layout Visibility Behavior|-1|Defined below|
 |`SW_A`|Switch (Write)|NA|NA|Activates when all linked Red Coins are collected.|
-|`GroupId`|long|Red Coin Group|NA|Links the Red Coin Controller to the Red Coins.|
+|`GroupId`|long|Red Coin Group|NA|Links the Red Coin Controller to the Red Coins.|<br/><br/>
 
-`Obj_arg0` determines if 2 Coins should be rewarded when a Red Coin is collected. This is true by default.<br/><br/>
+`Obj_arg0` determines if two Coins should be rewarded when a Red Coin is collected. This is true by default.<br/><br/>
 
-![redcoincounterstarindicator](https://github.com/user-attachments/assets/f87a1df3-ba6a-4296-8e05-35ad84fe9ada)<br/>
+![RedCoinCounterStar](https://github.com/user-attachments/assets/12d712bb-1afb-4d69-b789-0fb5daef5406)<br/>
 Object arguments 1 and 2 determine the small star icon. This icon only appears when the Star ID defined in `Obj_arg1` is collected. `Obj_arg2` determines the Picture Font Icon ID to display.<br/>
-If Icon 0x72 (Bronze Power Star) is desired, then 114 would be set in the `Obj_arg2` field.<br/>
-This feature is entirely optional.
+If Icon 0x72 (Bronze Power Star) is desired, then `Obj_arg2` would be set to 114.<br/>
+The tool [BRFNTify Next](https://github.com/RoadrunnerWMC/BRFNTify-Next/releases/tag/2022.08.08.0) can be used to determine Font Icon IDs if you are unsure of the ID.<br/>
+This feature is entirely optional, it is disabled by default.
 
 `Obj_arg3` determines the RedCoinCounter's visibility behavior. Default (-1) sets the layout to appear on collection of the first coin.<br/>
 Setting it to 0 will cause the layout to be constantly visible, until all linked Red Coins are collected.
