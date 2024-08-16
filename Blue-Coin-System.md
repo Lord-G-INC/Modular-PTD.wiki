@@ -35,7 +35,7 @@ Use a tool such as [BRFNTify Next](https://github.com/RoadrunnerWMC/BRFNTify-Nex
 
 ## Setup and Usage
 ![BlueCoinGet](https://github.com/user-attachments/assets/28047459-f07d-4bed-9134-d887f00edef3)<br/>
-Blue Coins are a permanent collectible that are saved by the game. They are considered collection instantaneously after collection, even if the player dies.
+Blue Coins are a permanent collectible that the game saves. They are considered as collected right after collection, even if the player dies.
 
 ## Object Parameters
 |Parameter Name|Type|Name|Default Value|Purpose|
