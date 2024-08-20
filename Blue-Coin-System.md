@@ -1,5 +1,5 @@
 # Blue Coin System
-*By Evanbowl*
+*By Evanbowl and Lord-Giganticus*
 
 ## Description
 
